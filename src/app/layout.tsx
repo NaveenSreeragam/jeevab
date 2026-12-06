@@ -9,7 +9,10 @@ export const metadata: Metadata = {
     'Joint Effort for Emergency Voluntary Assistance — NSS blood donor registry and emergency requirement alerts.',
   manifest: '/manifest.json',
   icons: {
-    icon: '/icons/icon-192.png',
+    icon: [
+      { url: '/favicon.png', sizes: '32x32', type: 'image/png' },
+      { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+    ],
     apple: '/icons/icon-192.png',
   },
   appleWebApp: {
