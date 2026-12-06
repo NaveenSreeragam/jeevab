@@ -127,7 +127,7 @@ export function CampusCombobox({
     <div ref={wrapperRef} className="relative md:col-span-2">
       <label
         htmlFor="campusName"
-        className="block text-sm font-medium text-[#1F2937]"
+        className="block text-sm font-medium text-[#111827]"
       >
         Campus name *
       </label>
@@ -159,17 +159,17 @@ export function CampusCombobox({
           }
         }}
         onKeyDown={handleKeyDown}
-        className="mt-1 block min-h-[44px] w-full rounded-[4px] border border-gray-300 bg-white px-3 py-2 text-sm text-[#1F2937]"
+        className="mt-1.5 block min-h-[46px] w-full rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3.5 py-2.5 text-sm text-[#111827] transition-colors focus:border-[#C41E2A] focus:bg-white"
       />
 
       {isOpen && !loading ? (
         <ul
           id="campus-name-listbox"
           role="listbox"
-          className="absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-[4px] border border-gray-400 bg-white py-1 text-sm"
+          className="absolute z-20 mt-1.5 max-h-64 w-full overflow-y-auto rounded-2xl border border-[#ECEEF2] bg-white p-1.5 text-sm shadow-[0_8px_24px_rgba(16,24,40,0.08)]"
         >
           {filteredOptions.length === 0 ? (
-            <li className="px-3 py-2 text-gray-600">
+            <li className="px-3 py-2.5 text-[#6B7280]">
               No matching college found.
             </li>
           ) : (
@@ -186,15 +186,19 @@ export function CampusCombobox({
                     handlePick(opt);
                   }}
                   onMouseEnter={() => setHighlightedIndex(idx)}
-                  className={`flex min-h-[44px] cursor-pointer flex-col justify-center border-b border-gray-100 px-3 py-2 last:border-b-0 ${
-                    isHighlighted ? 'bg-gray-100' : 'bg-white'
+                  className={`flex min-h-[44px] cursor-pointer flex-col justify-center rounded-xl px-3 py-2 transition-colors ${
+                    isHighlighted ? 'bg-[#FDF2F2]' : 'bg-white'
                   }`}
                 >
-                  <span className="font-medium text-[#1F2937]">
+                  <span
+                    className={`font-medium ${
+                      isHighlighted ? 'text-[#C41E2A]' : 'text-[#111827]'
+                    }`}
+                  >
                     {opt.name}
                   </span>
                   {opt.location ? (
-                    <span className="text-xs text-gray-600">
+                    <span className="text-xs text-[#6B7280]">
                       {opt.location}
                     </span>
                   ) : null}
@@ -206,9 +210,9 @@ export function CampusCombobox({
       ) : null}
 
       {error ? (
-        <p className="mt-1 text-xs text-[#B3261E]">{error}</p>
+        <p className="mt-1.5 text-xs text-[#C41E2A]">{error}</p>
       ) : (
-        <p className="mt-1 text-xs text-gray-600">
+        <p className="mt-1.5 text-xs text-[#6B7280]">
           {selectedId
             ? 'Campus selected.'
             : 'Type your college name and choose it from the dropdown list.'}

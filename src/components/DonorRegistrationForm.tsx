@@ -496,7 +496,7 @@ export function DonorRegistrationForm() {
   }
 
   const inputClass =
-    'mt-1 block w-full min-h-[44px] rounded-[4px] border border-gray-300 bg-white px-3 py-2 text-sm text-[#1F2937]';
+    'mt-1.5 block w-full min-h-[46px] rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3.5 py-2.5 text-sm text-[#111827] transition-colors focus:border-[#C41E2A] focus:bg-white';
 
   const eligibilityInfo = savedAuth
     ? getEligibilityInfo(
@@ -517,152 +517,201 @@ export function DonorRegistrationForm() {
   }
 
   return (
-    <div className="py-2">
+    <div className="mx-auto max-w-2xl py-1">
       {savedAuth ? (
         <div className="space-y-6">
           {/* Donor header */}
-          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-gray-200 pb-5">
+          <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="space-y-1">
-              <h1 className="text-xl font-bold text-[#1F2937]">
-                Donor Dashboard
-              </h1>
-              <p className="text-sm text-gray-700">
-                {savedAuth.fullName || 'Registered donor'}
-                {savedAuth.bloodGroup ? ` · ${savedAuth.bloodGroup}` : ''}
-              </p>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h1 className="text-xl font-bold text-[#111827]">
+                  {savedAuth.fullName || 'Donor Dashboard'}
+                </h1>
+                {savedAuth.bloodGroup ? (
+                  <span className="inline-flex items-center rounded-full bg-[#FDF2F2] px-3 py-0.5 text-xs font-bold text-[#C41E2A] ring-1 ring-[#F8DFDF]">
+                    {savedAuth.bloodGroup}
+                  </span>
+                ) : null}
+              </div>
               {savedAuth.campusName ? (
-                <p className="text-xs text-gray-600">{savedAuth.campusName}</p>
+                <p className="text-sm text-[#6B7280]">{savedAuth.campusName}</p>
               ) : null}
             </div>
 
             <button
               type="button"
               onClick={handleDonorSignOut}
-              className="min-h-[44px] cursor-pointer rounded-[4px] border border-gray-400 bg-white px-4 py-2 text-sm font-medium text-[#1F2937] hover:bg-gray-100"
+              className="min-h-[40px] cursor-pointer rounded-full border border-[#E5E7EB] bg-white px-4 py-1.5 text-sm font-medium text-[#374151] transition-colors hover:bg-[#F3F4F6]"
             >
               Sign out
             </button>
           </div>
 
           {successMessage ? (
-            <p
+            <div
               role="status"
-              className="rounded-[4px] border border-gray-400 bg-gray-50 p-4 text-sm text-[#1F2937]"
+              className="flex items-center gap-3 rounded-2xl border border-[#D1F2DF] bg-[#EDF9F2] p-4 text-sm font-medium text-[#157347]"
             >
-              {successMessage}
-            </p>
+              <span
+                aria-hidden="true"
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-[#157347]"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  className="h-4 w-4"
+                >
+                  <path d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span>{successMessage}</span>
+            </div>
           ) : null}
 
-          {/* Two clean summary blocks */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="space-y-1.5 rounded-[4px] border border-gray-300 bg-white p-5">
-              <p className="text-xs font-medium text-gray-600">
-                Donation status
-              </p>
-              <p className="text-base font-bold text-[#1F2937]">
-                {savedAuth.isAvailable ? 'Available' : 'Unavailable'}
-              </p>
-              <p className="text-xs text-gray-600">{eligibilityInfo?.label}</p>
-            </div>
-
-            <div className="space-y-3 rounded-[4px] border border-gray-300 bg-white p-5">
-              <div>
-                <p className="text-xs font-medium text-gray-600">
-                  Push alerts on this device
-                </p>
-                <p className="mt-1 text-base font-bold text-[#1F2937]">
-                  {savedAuth.pushEnabled ? 'Enabled' : 'Not enabled'}
-                </p>
-              </div>
-
-              {pushMessage ? (
-                <p role="status" className="text-xs text-[#1F2937]">
-                  {pushMessage}
-                </p>
-              ) : null}
-
-              {pushError ? (
-                <p role="alert" className="text-xs text-[#B3261E]">
-                  {pushError}
-                </p>
-              ) : null}
-
-              <button
-                type="button"
-                disabled={pushLoading}
-                onClick={handleEnablePushNotifications}
-                className={
-                  savedAuth.pushEnabled
-                    ? 'min-h-[44px] cursor-pointer rounded-[4px] border border-gray-400 bg-white px-4 py-2 text-sm font-medium text-[#1F2937] hover:bg-gray-100 disabled:opacity-60'
-                    : 'min-h-[44px] cursor-pointer rounded-[4px] bg-[#B3261E] px-4 py-2 text-sm font-medium text-white hover:bg-[#8F1D17] disabled:opacity-60'
-                }
+          {/* Eligibility status pill strip (mint like reference screen 2) */}
+          <div
+            className={
+              eligibilityInfo?.eligible
+                ? 'flex items-center gap-3 rounded-2xl border border-[#D1F2DF] bg-[#EDF9F2] px-4 py-3 text-sm text-[#157347]'
+                : 'flex items-center gap-3 rounded-2xl border border-[#F8DFDF] bg-[#FDF2F2] px-4 py-3 text-sm text-[#C41E2A]'
+            }
+          >
+            <span
+              aria-hidden="true"
+              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                className="h-4 w-4"
               >
-                {pushLoading
-                  ? 'Enabling...'
-                  : savedAuth.pushEnabled
-                    ? 'Refresh push alerts'
-                    : 'Enable push alerts'}
-              </button>
-            </div>
+                {eligibilityInfo?.eligible ? (
+                  <path d="M5 13l4 4L19 7" />
+                ) : (
+                  <circle cx="12" cy="12" r="9" />
+                )}
+              </svg>
+            </span>
+            <span className="font-medium">
+              {savedAuth.isAvailable ? 'Available' : 'Unavailable'} ·{' '}
+              {eligibilityInfo?.label}
+            </span>
           </div>
 
-          {/* Active blood requirements */}
+          {/* Active blood requirements (styled after reference screens 1 & 2) */}
           <section
             aria-labelledby="donor-active-requests-heading"
-            className="space-y-4 rounded-[4px] border border-gray-300 bg-white p-5 sm:p-6"
+            className="space-y-3"
           >
-            <h2
-              id="donor-active-requests-heading"
-              className="text-base font-bold text-[#1F2937]"
-            >
-              Active blood requirements ({activeRequests.length})
-            </h2>
+            <div className="flex items-center justify-between">
+              <h2
+                id="donor-active-requests-heading"
+                className="text-sm font-semibold text-[#6B7280]"
+              >
+                Active blood requirements ({activeRequests.length})
+              </h2>
+              <Link
+                href="/requests"
+                className="text-xs font-semibold text-[#C41E2A] no-underline hover:underline"
+              >
+                View all
+              </Link>
+            </div>
 
             {loadingRequests ? (
-              <p className="text-sm text-gray-600">
+              <div className="rounded-2xl border border-[#ECEEF2] bg-white p-5 text-sm text-[#6B7280]">
                 Loading active requirements...
-              </p>
+              </div>
             ) : activeRequests.length === 0 ? (
-              <p className="text-sm text-gray-700">
-                No active blood requirements right now.
-              </p>
+              <div className="flex items-center gap-3 rounded-2xl border border-[#ECEEF2] bg-white p-5 text-sm text-[#6B7280]">
+                <span
+                  aria-hidden="true"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EDF9F2] text-[#157347]"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    className="h-4 w-4"
+                  >
+                    <path d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+                <span>No active blood requirements right now.</span>
+              </div>
             ) : (
-              <ul className="divide-y divide-gray-200 border-t border-gray-200">
+              <ul className="space-y-3">
                 {activeRequests.map((req) => {
                   const remaining = Math.max(
                     0,
                     req.units_needed - req.units_fulfilled
                   );
+                  const isCritical = req.urgency === 'critical';
+
                   return (
                     <li
                       key={req.id}
-                      className="flex flex-wrap items-center justify-between gap-4 py-4 text-sm"
+                      className={
+                        isCritical
+                          ? 'rounded-2xl border border-[#F8DFDF] bg-[#FDF2F2] p-4 transition-colors'
+                          : 'rounded-2xl border border-[#ECEEF2] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] transition-colors'
+                      }
                     >
-                      <div className="space-y-1">
-                        <p className="font-bold text-[#1F2937]">
-                          {req.blood_group} — {remaining} unit
-                          {remaining === 1 ? '' : 's'} needed{' '}
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex items-start gap-3">
                           <span
+                            aria-hidden="true"
                             className={
-                              req.urgency === 'critical'
-                                ? 'text-[#B3261E]'
-                                : 'font-normal text-gray-700'
+                              isCritical
+                                ? 'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#C41E2A]'
+                                : 'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FDF2F2] text-[#C41E2A]'
                             }
                           >
-                            ({formatUrgencyLabel(req.urgency)})
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              className="h-5 w-5"
+                            >
+                              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                            </svg>
                           </span>
-                        </p>
-                        <p className="text-xs text-gray-600">
-                          {req.hospital_name}, {req.location}
-                        </p>
-                      </div>
+                          <div className="space-y-0.5">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <p className="text-sm font-bold text-[#111827]">
+                                {req.blood_group} blood needed ({remaining} unit
+                                {remaining === 1 ? '' : 's'})
+                              </p>
+                              {isCritical ? (
+                                <span className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[11px] font-bold text-[#C41E2A]">
+                                  <span className="h-1.5 w-1.5 rounded-full bg-[#C41E2A]" />
+                                  Critical
+                                </span>
+                              ) : (
+                                <span className="text-xs font-medium text-[#6B7280]">
+                                  {formatUrgencyLabel(req.urgency)}
+                                </span>
+                              )}
+                            </div>
+                            <p className="text-xs text-[#6B7280]">
+                              {req.hospital_name}, {req.location}
+                            </p>
+                          </div>
+                        </div>
 
-                      <Link
-                        href={`/requests/${req.id}`}
-                        className="inline-flex min-h-[44px] items-center rounded-[4px] bg-[#B3261E] px-4 py-2 text-xs font-medium text-white no-underline hover:bg-[#8F1D17]"
-                      >
-                        View &amp; respond
-                      </Link>
+                        <Link
+                          href={`/requests/${req.id}`}
+                          className="inline-flex min-h-[40px] items-center rounded-full bg-[#C41E2A] px-4 py-2 text-xs font-semibold text-white no-underline transition-colors hover:bg-[#A11722]"
+                        >
+                          Respond
+                        </Link>
+                      </div>
                     </li>
                   );
                 })}
@@ -670,22 +719,110 @@ export function DonorRegistrationForm() {
             )}
           </section>
 
-          {/* Update availability & last donation */}
+          {/* Alerts & Availability settings (styled after reference screen 3) */}
           <section
             aria-labelledby="self-manage-heading"
-            className="space-y-5 rounded-[4px] border border-gray-300 bg-white p-5 sm:p-6"
+            className="space-y-4 rounded-2xl border border-[#ECEEF2] bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] sm:p-6"
           >
-            <h2
-              id="self-manage-heading"
-              className="text-base font-bold text-[#1F2937]"
-            >
-              Update availability
-            </h2>
+            <div>
+              <h2
+                id="self-manage-heading"
+                className="text-base font-bold text-[#111827]"
+              >
+                Alerts &amp; availability
+              </h2>
+              <p className="mt-0.5 text-xs text-[#6B7280]">
+                Control push alerts on this phone and your donation status.
+              </p>
+            </div>
+
+            {/* Highlighted blush push notification toggle card (exact reference screen 3 top card) */}
+            <div className="rounded-2xl border border-[#F8DFDF] bg-[#FDF2F2] p-4">
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#C41E2A]"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      className="h-5 w-5"
+                    >
+                      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                      <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                    </svg>
+                  </span>
+                  <div>
+                    <p className="text-sm font-bold text-[#111827]">
+                      Push notifications
+                    </p>
+                    <p className="text-xs text-[#6B7280]">
+                      {savedAuth.pushEnabled
+                        ? 'Enabled on this device for urgent alerts'
+                        : 'Turn on to receive emergency alerts on this phone'}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Crimson iOS-style toggle switch */}
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={Boolean(savedAuth.pushEnabled)}
+                  aria-label="Toggle push notifications"
+                  disabled={pushLoading || selfSaving}
+                  onClick={() => {
+                    if (savedAuth.pushEnabled) {
+                      handleStopNotifications();
+                    } else {
+                      handleEnablePushNotifications();
+                    }
+                  }}
+                  className={`relative inline-flex h-8 w-14 shrink-0 cursor-pointer items-center rounded-full p-1 transition-colors disabled:opacity-60 ${
+                    savedAuth.pushEnabled ? 'bg-[#C41E2A]' : 'bg-[#D1D5DB]'
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-6 w-6 rounded-full bg-white shadow-sm transition-transform ${
+                      savedAuth.pushEnabled ? 'translate-x-6' : 'translate-x-0'
+                    }`}
+                  />
+                </button>
+              </div>
+
+              {savedAuth.pushEnabled ? (
+                <div className="mt-3 flex justify-end">
+                  <button
+                    type="button"
+                    disabled={pushLoading}
+                    onClick={handleEnablePushNotifications}
+                    className="cursor-pointer text-xs font-semibold text-[#C41E2A] hover:underline disabled:opacity-60"
+                  >
+                    {pushLoading ? 'Refreshing...' : 'Refresh device token'}
+                  </button>
+                </div>
+              ) : null}
+
+              {pushMessage ? (
+                <p role="status" className="mt-2.5 text-xs font-medium text-[#157347]">
+                  {pushMessage}
+                </p>
+              ) : null}
+
+              {pushError ? (
+                <p role="alert" className="mt-2.5 text-xs font-medium text-[#C41E2A]">
+                  {pushError}
+                </p>
+              ) : null}
+            </div>
 
             {selfMessage ? (
               <p
                 role="status"
-                className="rounded-[4px] border border-gray-400 bg-gray-50 p-3 text-sm text-[#1F2937]"
+                className="rounded-xl border border-[#D1F2DF] bg-[#EDF9F2] p-3 text-sm font-medium text-[#157347]"
               >
                 {selfMessage}
               </p>
@@ -694,67 +831,77 @@ export function DonorRegistrationForm() {
             {selfError ? (
               <p
                 role="alert"
-                className="rounded-[4px] border border-[#B3261E] bg-white p-3 text-sm text-[#B3261E]"
+                className="rounded-xl border border-[#F8DFDF] bg-[#FDF2F2] p-3 text-sm font-medium text-[#C41E2A]"
               >
                 {selfError}
               </p>
             ) : null}
 
-            <form onSubmit={handleSelfUpdate} className="space-y-5">
-              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <form onSubmit={handleSelfUpdate} className="space-y-4">
+              {/* Availability toggle row */}
+              <div className="flex items-center justify-between gap-4 rounded-2xl border border-[#ECEEF2] bg-[#FAFAFB] p-4">
                 <div>
-                  <label
-                    htmlFor="self-last-donation"
-                    className="block text-sm font-medium text-[#1F2937]"
-                  >
-                    Last donation date (optional)
-                  </label>
-                  <input
-                    id="self-last-donation"
-                    type="date"
-                    max={new Date().toISOString().split('T')[0]}
-                    value={selfLastDonation}
-                    onChange={(e) => setSelfLastDonation(e.target.value)}
-                    className={inputClass}
-                  />
+                  <p className="text-sm font-semibold text-[#111827]">
+                    Available to donate blood
+                  </p>
+                  <p className="text-xs text-[#6B7280]">
+                    Turn off temporarily if you are travelling or unwell.
+                  </p>
                 </div>
 
-                <div className="flex items-end">
-                  <label className="flex min-h-[44px] cursor-pointer items-center gap-2 text-sm text-[#1F2937]">
-                    <input
-                      type="checkbox"
-                      checked={selfAvailable}
-                      onChange={(e) => setSelfAvailable(e.target.checked)}
-                      className="h-5 w-5"
-                    />
-                    <span>Available to donate blood</span>
-                  </label>
-                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={selfAvailable}
+                  aria-label="Toggle availability to donate blood"
+                  onClick={() => setSelfAvailable((v) => !v)}
+                  className={`relative inline-flex h-8 w-14 shrink-0 cursor-pointer items-center rounded-full p-1 transition-colors ${
+                    selfAvailable ? 'bg-[#C41E2A]' : 'bg-[#D1D5DB]'
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-6 w-6 rounded-full bg-white shadow-sm transition-transform ${
+                      selfAvailable ? 'translate-x-6' : 'translate-x-0'
+                    }`}
+                  />
+                </button>
+              </div>
+
+              {/* Last donation date */}
+              <div className="rounded-2xl border border-[#ECEEF2] bg-[#FAFAFB] p-4">
+                <label
+                  htmlFor="self-last-donation"
+                  className="block text-sm font-semibold text-[#111827]"
+                >
+                  Last donation date (optional)
+                </label>
+                <p className="mt-0.5 text-xs text-[#6B7280]">
+                  Helps automatically pause alerts during your recovery period.
+                </p>
+                <input
+                  id="self-last-donation"
+                  type="date"
+                  max={new Date().toISOString().split('T')[0]}
+                  value={selfLastDonation}
+                  onChange={(e) => setSelfLastDonation(e.target.value)}
+                  className={`${inputClass} bg-white`}
+                />
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
                   type="submit"
                   disabled={selfSaving}
-                  className="min-h-[44px] cursor-pointer rounded-[4px] bg-[#B3261E] px-5 py-2 text-sm font-medium text-white hover:bg-[#8F1D17] disabled:opacity-60"
+                  className="min-h-[46px] cursor-pointer rounded-full bg-[#C41E2A] px-6 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#A11722] disabled:opacity-60"
                 >
-                  {selfSaving ? 'Saving...' : 'Save status'}
-                </button>
-
-                <button
-                  type="button"
-                  disabled={selfSaving}
-                  onClick={handleStopNotifications}
-                  className="min-h-[44px] cursor-pointer rounded-[4px] border border-gray-400 bg-white px-4 py-2 text-sm font-medium text-[#1F2937] hover:bg-gray-100 disabled:opacity-60"
-                >
-                  Stop notifications
+                  {selfSaving ? 'Saving...' : 'Save changes'}
                 </button>
 
                 {isDesktopDevice ? (
                   <button
                     type="button"
                     onClick={handleCopyPhoneLink}
-                    className="min-h-[44px] cursor-pointer rounded-[4px] border border-gray-300 bg-white px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                    className="min-h-[46px] cursor-pointer rounded-full border border-[#E5E7EB] bg-white px-4 py-2 text-sm font-medium text-[#374151] transition-colors hover:bg-[#F3F4F6]"
                   >
                     Copy phone link
                   </button>
@@ -764,23 +911,49 @@ export function DonorRegistrationForm() {
               {copyLinkMessage ? (
                 <p
                   role="status"
-                  className="break-all rounded-[4px] border border-gray-300 bg-gray-50 p-3 text-xs text-[#1F2937]"
+                  className="break-all rounded-xl border border-[#ECEEF2] bg-[#FAFAFB] p-3 text-xs text-[#374151]"
                 >
                   {copyLinkMessage}
                 </p>
               ) : null}
             </form>
+
+            {/* Bottom mint privacy/control note matching reference screen 3 */}
+            <div className="flex items-start gap-3 rounded-2xl border border-[#D1F2DF] bg-[#EDF9F2] p-4 text-xs text-[#157347]">
+              <span
+                aria-hidden="true"
+                className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#157347]"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  className="h-4 w-4"
+                >
+                  <path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              </span>
+              <div>
+                <p className="font-semibold">Your preferences, your control</p>
+                <p className="mt-0.5 text-[#1E6B47]">
+                  Even if push alerts are turned off, you can view active blood
+                  requirements inside the app anytime.
+                </p>
+              </div>
+            </div>
           </section>
         </div>
       ) : (
         <div className="space-y-6">
-          <div className="space-y-2">
-            <h1 className="text-xl font-bold text-[#1F2937]">
-              Blood Donor Registration
+          <div className="space-y-1.5">
+            <h1 className="text-2xl font-bold tracking-tight text-[#111827]">
+              Donor Registration
             </h1>
-            <p className="text-sm text-gray-700">
-              Register with the NSS unit blood donor list. Your phone number is
-              visible only to NSS coordinators and is never shown publicly.
+            <p className="text-sm text-[#6B7280]">
+              Join the JEEVA-B blood donor network. Your phone number is visible
+              only to approved NSS coordinators.
             </p>
           </div>
 
@@ -796,21 +969,26 @@ export function DonorRegistrationForm() {
         <form
           onSubmit={handleRegisterSubmit}
           noValidate
-          className="space-y-6 rounded-[4px] border border-gray-300 bg-white p-5 sm:p-6"
+          className="space-y-6 rounded-2xl border border-[#ECEEF2] bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] sm:p-6"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-base font-bold text-[#1F2937]">
-              Step 2: Donor details
-            </h2>
-            <span className="text-xs font-medium text-gray-600">
-              Eligibility check passed
+            <div>
+              <span className="inline-block rounded-full bg-[#FDF2F2] px-3 py-1 text-xs font-semibold text-[#C41E2A]">
+                Step 2 of 2
+              </span>
+              <h2 className="mt-2 text-lg font-bold text-[#111827]">
+                Donor details
+              </h2>
+            </div>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D1F2DF] bg-[#EDF9F2] px-3 py-1 text-xs font-semibold text-[#157347]">
+              ✓ Eligibility passed
             </span>
           </div>
 
           {formError ? (
             <p
               role="alert"
-              className="rounded-[4px] border border-[#B3261E] bg-white p-3 text-sm text-[#B3261E]"
+              className="rounded-2xl border border-[#F8DFDF] bg-[#FDF2F2] p-3.5 text-sm font-medium text-[#C41E2A]"
             >
               {formError}
             </p>
@@ -1182,7 +1360,7 @@ export function DonorRegistrationForm() {
             <button
               type="submit"
               disabled={submitting}
-              className="min-h-[44px] w-full cursor-pointer rounded-[4px] bg-[#B3261E] px-5 py-2 text-sm font-medium text-white hover:bg-[#8F1D17] disabled:opacity-60 md:w-auto"
+              className="min-h-[48px] w-full cursor-pointer rounded-full bg-[#C41E2A] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#A11722] disabled:opacity-60 sm:w-auto"
             >
               {submitting ? 'Registering...' : 'Register as donor'}
             </button>
@@ -1190,11 +1368,11 @@ export function DonorRegistrationForm() {
         </form>
           )}
 
-          <p className="pt-2 text-center text-sm text-gray-700">
+          <p className="pt-2 text-center text-sm text-[#6B7280]">
             Already registered?{' '}
             <Link
               href="/donor/login"
-              className="font-medium text-[#1F2937] underline"
+              className="font-semibold text-[#C41E2A] no-underline hover:underline"
             >
               Sign in to Donor Dashboard
             </Link>

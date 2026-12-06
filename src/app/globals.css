@@ -1,32 +1,39 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #ffffff;
-  --text: #1f2937;
-  --muted: #4b5563;
-  --border: #d1d5db;
-  --accent: #b3261e;
-  --accent-hover: #8f1d17;
+  --bg: #fafafb;
+  --surface: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --border: #eceef2;
+  --accent: #c41e2a;
+  --accent-hover: #a11722;
+  --rose-soft: #fdf2f2;
+  --rose-border: #f8dfdf;
+  --mint-soft: #edf9f2;
+  --mint-border: #d1f2df;
+  --mint-text: #157347;
 }
 
 html,
 body {
   background-color: var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial,
-    sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Arial, sans-serif;
   font-size: 16px;
   line-height: 1.5;
   margin: 0;
   padding: 0;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Focus outline for keyboard accessibility */
+/* Accessible keyboard focus ring */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #1f2937;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }

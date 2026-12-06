@@ -54,7 +54,7 @@ export function DonorResponseActions({ requestId }: DonorResponseActionsProps) {
         editKey: auth.editKey,
       }),
     }).catch(() => {
-      // Non-blocking: ignore transient network errors on seen ping
+      // Non-blocking
     });
   }, [auth, requestId]);
 
@@ -87,25 +87,35 @@ export function DonorResponseActions({ requestId }: DonorResponseActionsProps) {
   }
 
   if (!checked) {
-    return <p className="text-sm text-gray-600">Loading response options...</p>;
+    return (
+      <p className="text-sm text-[#6B7280]">Loading response options...</p>
+    );
   }
 
   if (!auth) {
     return (
-      <div className="rounded-[4px] border border-gray-300 bg-gray-50 p-4 text-sm text-gray-700">
-        <p className="font-medium text-[#1F2937]">
-          Not registered on this device
+      <div className="space-y-3 rounded-2xl border border-[#ECEEF2] bg-white p-5 text-sm text-[#6B7280] shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+        <p className="font-bold text-[#111827]">
+          Not signed in as a donor on this device
         </p>
-        <p className="mt-1">
-          To respond directly in the app, open this link on the device where you
-          registered as a donor, or call the coordinator above.
+        <p>
+          Sign in or register as a donor to respond directly in the app, or call
+          the coordinator above.
         </p>
-        <Link
-          href="/register"
-          className="mt-3 inline-flex min-h-[44px] items-center rounded-[4px] border border-gray-400 bg-white px-4 py-2 text-sm font-medium text-[#1F2937] no-underline hover:bg-gray-100"
-        >
-          Register as a donor
-        </Link>
+        <div className="flex flex-wrap gap-2.5 pt-1">
+          <Link
+            href="/donor/login"
+            className="inline-flex min-h-[44px] items-center rounded-full bg-[#C41E2A] px-5 py-2 text-sm font-semibold text-white no-underline transition-colors hover:bg-[#A11722]"
+          >
+            Donor login
+          </Link>
+          <Link
+            href="/register"
+            className="inline-flex min-h-[44px] items-center rounded-full border border-[#E5E7EB] bg-white px-5 py-2 text-sm font-medium text-[#111827] no-underline transition-colors hover:bg-[#F3F4F6]"
+          >
+            Register as donor
+          </Link>
+        </div>
       </div>
     );
   }
@@ -113,19 +123,24 @@ export function DonorResponseActions({ requestId }: DonorResponseActionsProps) {
   return (
     <section
       aria-labelledby="donor-response-heading"
-      className="space-y-3 rounded-[4px] border border-gray-300 bg-white p-4"
+      className="space-y-4 rounded-2xl border border-[#ECEEF2] bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] sm:p-6"
     >
-      <h2
-        id="donor-response-heading"
-        className="text-base font-bold text-[#1F2937]"
-      >
-        Your response
-      </h2>
+      <div>
+        <h2
+          id="donor-response-heading"
+          className="text-base font-bold text-[#111827]"
+        >
+          Your response
+        </h2>
+        <p className="mt-0.5 text-sm text-[#6B7280]">
+          Let the NSS coordinator know if you can donate for this requirement.
+        </p>
+      </div>
 
       {error ? (
         <p
           role="alert"
-          className="rounded-[4px] border border-[#B3261E] bg-white p-3 text-sm text-[#B3261E]"
+          className="rounded-xl border border-[#F8DFDF] bg-[#FDF2F2] p-3.5 text-sm font-medium text-[#C41E2A]"
         >
           {error}
         </p>
@@ -134,7 +149,7 @@ export function DonorResponseActions({ requestId }: DonorResponseActionsProps) {
       {recordedStatus ? (
         <div
           role="status"
-          className="rounded-[4px] border border-gray-400 bg-gray-50 p-3 text-sm text-[#1F2937]"
+          className="rounded-2xl border border-[#D1F2DF] bg-[#EDF9F2] p-4 text-sm text-[#157347]"
         >
           {recordedStatus === 'can_donate' ? (
             <p>
@@ -149,18 +164,14 @@ export function DonorResponseActions({ requestId }: DonorResponseActionsProps) {
             </p>
           )}
         </div>
-      ) : (
-        <p className="text-sm text-gray-700">
-          Let the NSS coordinator know if you can donate for this requirement.
-        </p>
-      )}
+      ) : null}
 
       <div className="flex flex-col gap-3 sm:flex-row">
         <button
           type="button"
           disabled={submitting}
           onClick={() => handleRespond('can_donate')}
-          className="min-h-[44px] flex-1 cursor-pointer rounded-[4px] bg-[#B3261E] px-5 py-2 text-sm font-medium text-white hover:bg-[#8F1D17] disabled:opacity-60"
+          className="min-h-[48px] flex-1 cursor-pointer rounded-full bg-[#C41E2A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#A11722] disabled:opacity-60"
         >
           {submitting ? 'Saving...' : 'I can donate'}
         </button>
@@ -169,7 +180,7 @@ export function DonorResponseActions({ requestId }: DonorResponseActionsProps) {
           type="button"
           disabled={submitting}
           onClick={() => handleRespond('cannot_donate')}
-          className="min-h-[44px] flex-1 cursor-pointer rounded-[4px] border border-gray-400 bg-white px-5 py-2 text-sm font-medium text-[#1F2937] hover:bg-gray-100 disabled:opacity-60"
+          className="min-h-[48px] flex-1 cursor-pointer rounded-full border border-[#E5E7EB] bg-white px-5 py-2.5 text-sm font-semibold text-[#374151] transition-colors hover:bg-[#F3F4F6] disabled:opacity-60"
         >
           {submitting ? 'Saving...' : "Can't donate"}
         </button>

@@ -89,22 +89,22 @@ export default function CoordinatorSignupPage() {
   }
 
   const inputClass =
-    'mt-1 block w-full min-h-[44px] rounded-[4px] border border-gray-300 bg-white px-3 py-2 text-sm text-[#1F2937]';
+    'mt-1.5 block w-full min-h-[46px] rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-3.5 py-2.5 text-sm text-[#111827] transition-colors focus:border-[#C41E2A] focus:bg-white';
 
   if (submitted) {
     return (
-      <div className="mx-auto max-w-md space-y-4 rounded-[4px] border border-gray-300 bg-white p-4">
-        <h1 className="text-lg font-bold text-[#1F2937]">
+      <div className="mx-auto max-w-md space-y-4 rounded-2xl border border-[#D1F2DF] bg-[#EDF9F2] p-6">
+        <h1 className="text-lg font-bold text-[#157347]">
           Approval request submitted
         </h1>
-        <p className="text-sm text-gray-700">
+        <p className="text-sm text-[#1E6B47]">
           Your NSS coordinator account request has been sent to the Root
           administrator for approval. You will be able to access your campus
           dashboard once Root approves your account.
         </p>
         <Link
           href="/admin/login"
-          className="inline-flex min-h-[44px] items-center rounded-[4px] border border-gray-400 bg-white px-4 py-2 text-sm font-medium text-[#1F2937] no-underline hover:bg-gray-100"
+          className="inline-flex min-h-[44px] items-center rounded-full border border-[#D1F2DF] bg-white px-5 py-2 text-sm font-semibold text-[#111827] no-underline hover:bg-[#F3F4F6]"
         >
           Back to coordinator login
         </Link>
@@ -113,12 +113,12 @@ export default function CoordinatorSignupPage() {
   }
 
   return (
-    <div className="mx-auto max-w-lg space-y-4">
-      <div>
-        <h1 className="text-xl font-bold text-[#1F2937]">
+    <div className="mx-auto max-w-lg space-y-6 py-2">
+      <div className="space-y-1.5">
+        <h1 className="text-2xl font-bold tracking-tight text-[#111827]">
           NSS Coordinator Sign Up
         </h1>
-        <p className="mt-1 text-sm text-gray-700">
+        <p className="text-sm text-[#6B7280]">
           Request a coordinator account for your college. All new coordinator
           accounts must be approved by the Root administrator before sign-in
           access is enabled.
@@ -128,7 +128,7 @@ export default function CoordinatorSignupPage() {
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="space-y-4 rounded-[4px] border border-gray-300 bg-white p-4"
+        className="space-y-5 rounded-2xl border border-[#ECEEF2] bg-white p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04)]"
       >
         {formError ? (
           <p
@@ -260,14 +260,14 @@ export default function CoordinatorSignupPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="min-h-[44px] cursor-pointer rounded-[4px] bg-[#B3261E] px-5 py-2 text-sm font-medium text-white hover:bg-[#8F1D17] disabled:opacity-60"
+            className="min-h-[48px] cursor-pointer rounded-full bg-[#C41E2A] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#A11722] disabled:opacity-60"
           >
             {submitting ? 'Submitting...' : 'Request coordinator account'}
           </button>
 
           <Link
             href="/admin/login"
-            className="inline-flex min-h-[44px] items-center px-2 text-sm font-medium text-[#1F2937] underline"
+            className="inline-flex min-h-[44px] items-center px-2 text-sm font-semibold text-[#C41E2A] no-underline hover:underline"
           >
             Already approved? Sign in
           </Link>

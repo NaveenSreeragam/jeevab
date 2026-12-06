@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 const STORAGE_KEY = 'campusblood_donor_auth';
 
@@ -17,6 +18,7 @@ function hasDonorRegistration(): boolean {
 }
 
 export function Header() {
+  const pathname = usePathname();
   const [isRegisteredDonor, setIsRegisteredDonor] = useState(false);
 
   useEffect(() => {
@@ -30,8 +32,19 @@ export function Header() {
     };
   }, []);
 
+  const navItems = isRegisteredDonor
+    ? [
+        { href: '/register', label: 'My dashboard' },
+        { href: '/requests', label: 'Requirements' },
+      ]
+    : [
+        { href: '/register', label: 'Register' },
+        { href: '/donor/login', label: 'Login' },
+        { href: '/requests', label: 'Requirements' },
+      ];
+
   return (
-    <header className="border-b border-gray-300 bg-white">
+    <header className="sticky top-0 z-30 border-b border-[#ECEEF2] bg-white/95 backdrop-blur-sm">
       <div className="mx-auto flex w-full max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         <Link
           href="/register"
@@ -46,30 +59,31 @@ export function Header() {
           />
         </Link>
 
+        {/* Segmented pill navigation matching the reference UI */}
         <nav
           aria-label="Main navigation"
-          className="flex flex-wrap items-center gap-3"
+          className="flex items-center rounded-full bg-[#F3F4F6] p-1"
         >
-          <Link
-            href="/register"
-            className="inline-flex min-h-[44px] items-center px-2 text-sm font-medium text-[#1F2937] underline-offset-4 hover:underline"
-          >
-            {isRegisteredDonor ? 'My dashboard' : 'Donor registration'}
-          </Link>
-          {!isRegisteredDonor ? (
-            <Link
-              href="/donor/login"
-              className="inline-flex min-h-[44px] items-center px-2 text-sm font-medium text-[#1F2937] underline-offset-4 hover:underline"
-            >
-              Donor login
-            </Link>
-          ) : null}
-          <Link
-            href="/requests"
-            className="inline-flex min-h-[44px] items-center px-2 text-sm font-medium text-[#1F2937] underline-offset-4 hover:underline"
-          >
-            Active requirements
-          </Link>
+          {navItems.map((item) => {
+            const active =
+              item.href === '/requests'
+                ? pathname === '/requests' || pathname.startsWith('/requests/')
+                : pathname === item.href;
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={
+                  active
+                    ? 'inline-flex min-h-[38px] items-center rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-[#C41E2A] no-underline shadow-[0_1px_2px_rgba(16,24,40,0.06)] transition-colors'
+                    : 'inline-flex min-h-[38px] items-center rounded-full px-4 py-1.5 text-sm font-medium text-[#6B7280] no-underline transition-colors hover:text-[#111827]'
+                }
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
       </div>
     </header>
