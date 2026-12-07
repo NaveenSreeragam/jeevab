@@ -75,23 +75,38 @@ export async function requestPushTokenFromBrowser(): Promise<{
     };
   }
 
+  // Check already-denied state synchronously before prompting
+  if (Notification.permission === 'denied') {
+    return {
+      ok: false,
+      error:
+        'Notifications are blocked for this site (or you are in Incognito/Private mode). On Android Chrome: tap the icon next to the URL -> Permissions -> Notifications -> Allow. On iPhone: Settings -> Notifications -> JEEVA-B -> Allow.',
+    };
+  }
+
+  // Call requestPermission() BEFORE any `await` so iOS Safari PWA and mobile
+  // Chrome preserve the user-tap gesture and reliably show the Allow popup.
+  const permission =
+    Notification.permission === 'granted'
+      ? 'granted'
+      : await Notification.requestPermission();
+
+  if (permission !== 'granted') {
+    return {
+      ok: false,
+      error:
+        permission === 'denied'
+          ? 'Notifications were blocked (note: Incognito/Private mode always blocks notifications). Enable notifications in browser/site settings and try again.'
+          : 'Notification permission was dismissed. Tap the toggle again and choose Allow.',
+    };
+  }
+
   const messagingSupported = await isSupported().catch(() => false);
   if (!messagingSupported) {
     return {
       ok: false,
       error:
         'Push messaging is not supported in this browser context. On iPhone, make sure you opened the installed Home Screen app.',
-    };
-  }
-
-  const permission = await Notification.requestPermission();
-  if (permission !== 'granted') {
-    return {
-      ok: false,
-      error:
-        permission === 'denied'
-          ? 'Notifications are blocked in your browser/device settings. Enable notifications for JEEVA-B and try again.'
-          : 'Notification permission was not granted.',
     };
   }
 
